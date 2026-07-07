@@ -1,0 +1,21 @@
+{
+  "name": "nsketch",
+  "owner": {
+    "name": "Nsketch AI",
+    "url": "https://nsketchai.com"
+  },
+  "plugins": [
+    {
+      "name": "nsketch",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Generate images, videos, voice, lipsync, motion transfer, and enhancements with Nsketch AI.",
+      "skills": [
+        { "name": "create", "path": "nsketch-create", "invoke": "/nsketch:create" },
+        { "name": "voice", "path": "nsketch-voice", "invoke": "/nsketch:voice" },
+        { "name": "motion", "path": "nsketch-motion", "invoke": "/nsketch:motion" },
+        { "name": "enhance", "path": "nsketch-enhance", "invoke": "/nsketch:enhance" }
+      ]
+    }
+  ]
+}

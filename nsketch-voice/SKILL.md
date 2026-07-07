@@ -1,0 +1,63 @@
+---
+name: nsketch-voice
+version: 0.1.0
+description: >
+  Voice and audio with Nsketch AI. Use when: the user wants text-to-speech,
+  narration, voice cloning, lipsyncing a video to audio, or a talking-photo
+  (animate a still portrait to speak). Chain: audio outputs feed lipsync; use
+  nsketch-create first if the video/image doesn't exist yet. NOT for: music,
+  image or video generation (nsketch-create), motion transfer (nsketch-motion).
+argument-hint: "[script or audio task]"
+allowed-tools: Bash
+---
+
+# Nsketch Voice — TTS, Cloning, Lipsync
+
+## Step 0 — Bootstrap
+
+```bash
+command -v nsketch >/dev/null || npm install -g @nsketch/cli
+nsketch auth status --json
+```
+
+If not authenticated, ask the user to run `nsketch auth login`, then continue.
+
+## UX rules
+
+- Always `--json`. Local media paths auto-upload.
+- Voice cloning needs a clean sample (10s+ of one speaker, minimal background noise). If the sample looks poor, warn before submitting.
+- Lipsync cost scales with duration — confirm before syncing clips longer than ~60s.
+- Present result URLs plainly at the end.
+
+## Commands
+
+```bash
+# Text-to-speech with a preset voice
+nsketch generate voice --script "Welcome to the show." [--voice <preset>] [--model <id>] --json
+
+# Clone a voice (returns a voice id)
+nsketch generate clone-voice --audio ./sample.mp3 --name "My Voice" [--language en] --json
+
+# Speak with a cloned voice
+nsketch generate voice --script "..." --voice-id <cloned-voice-id> --json
+
+# Lipsync a video to audio
+nsketch generate lipsync --video ./clip.mp4 --audio ./narration.mp3 [--mode pro] --json
+
+# Talking photo (animate a still portrait)
+nsketch generate lipsync --image ./portrait.jpg --audio ./narration.mp3 --json
+```
+
+Voice models: `nsketch models list --type voice --json`.
+
+## Workflows
+
+- **Narrated video**: generate voice → lipsync against the video → return final URL.
+- **Voice-cloned narration**: clone-voice once → reuse the voice id for every subsequent script.
+- **Talking avatar from scratch**: nsketch-create portrait image → generate voice → talking photo.
+
+## Troubleshooting
+
+- `Session expired` → user runs `nsketch auth login`, retry once.
+- Clone rejected → sample too short/noisy; ask for a better sample.
+- Lipsync looks off → try `--mode pro` (higher cost — confirm with user).

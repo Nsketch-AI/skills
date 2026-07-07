@@ -1,0 +1,85 @@
+---
+name: nsketch-create
+version: 0.1.0
+description: >
+  Generate images and videos with Nsketch AI. Use when: the user wants to create,
+  generate, or edit an image; create a video from a prompt; animate an image
+  (image-to-video); or asks for "AI art", renders, product shots, or clips.
+  Chain: outputs (URLs) feed nsketch-voice (lipsync), nsketch-motion, and
+  nsketch-enhance. NOT for: voice/audio (nsketch-voice), motion transfer or
+  placing characters into scenes (nsketch-motion), upscaling or background
+  removal (nsketch-enhance).
+argument-hint: "[what to create]"
+allowed-tools: Bash
+---
+
+# Nsketch Create — Images & Video
+
+## Step 0 — Bootstrap
+
+```bash
+command -v nsketch >/dev/null || npm install -g @nsketch/cli
+nsketch auth status --json
+```
+
+If not authenticated, ask the user to run `nsketch auth login` (opens a browser), then continue. Never run login yourself.
+
+## UX rules
+
+- Always pass `--json` and `--wait`. Don't narrate polling; present result URLs when done.
+- Local files as inputs are fine — `--image ./photo.png` auto-uploads.
+- Videos cost far more credits than images. For batches (>3 videos) or long durations, confirm with the user first.
+- On insufficient-credits errors, stop and tell the user; don't downgrade models silently.
+- Show the result URL(s) plainly at the end so the user can click them.
+
+## Choosing a model
+
+`nsketch models list --json --type image` (or `--type video`) is the source of truth. Default routing:
+
+**Images** (default: server default — omit `--model`):
+- Photorealism / general: omit model, or `img-imagen4-preview`
+- Character consistency / reference-based edits: `img-nano-banana-pro` (gen) / `img-nano-banana-pro-edit` (edit, needs `--image`)
+- Fast + cheap drafts: `img-nano-banana` or `img-nano-banana-2-lite`
+- Text rendering, UI mocks, design: `img-gpt-image-2` (edit variant for modifications)
+- Editing an existing image: pick the `-edit` variant of the family and pass `--image <pathOrUrl>`
+
+**Videos** (see [references/video-models.md](references/video-models.md) for the full map):
+- General text-to-video: `vid-veo-3.1` (quality) or `vid-veo-3.1-fast` (speed)
+- Image-to-video: `vid-kling-2.6-pro` or `kie-sora-2` with `--image`
+- Cheap drafts: `vid-veo-3.1-lite`
+
+## Commands
+
+```bash
+# Text-to-image
+nsketch generate image --prompt "<detailed prompt>" [--model <id>] \
+  [--aspect-ratio 16:9] [--num 2] --wait --json
+
+# Image editing (edit models require --image)
+nsketch generate image --prompt "make the sky stormy" \
+  --model img-nano-banana-pro-edit --image ./photo.png --wait --json
+
+# Text-to-video
+nsketch generate video --prompt "<shot description>" [--model <id>] \
+  [--duration 5] [--resolution 720p] [--aspect-ratio 16:9] [--audio] --wait --json
+
+# Image-to-video
+nsketch generate video --prompt "<how it should move>" --image ./still.png \
+  [--model <id>] --wait --json
+```
+
+Video generations can take minutes — use `--wait-timeout 20m` for long jobs. If `--wait` times out, resume with:
+
+```bash
+nsketch status <request-id> --type video --model <model-id> --endpoint <endpoint> --wait
+```
+
+## Prompting
+
+Good prompts describe subject, style, lighting, composition, and (for video) camera movement. See [references/prompting.md](references/prompting.md). Don't rewrite the user's prompt beyond fixing obvious gaps; ask if intent is ambiguous.
+
+## Troubleshooting
+
+- `Session expired` → user runs `nsketch auth login`, retry once.
+- 422 / content policy → tell the user which part was rejected; don't auto-rephrase into something they didn't ask for.
+- Model rejects a parameter (aspect ratio, duration) → check `nsketch models list --json` and adjust to a supported value.

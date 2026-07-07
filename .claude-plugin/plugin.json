@@ -1,0 +1,20 @@
+{
+  "name": "nsketch",
+  "version": "0.1.0",
+  "description": "Generate images, videos, voice, lipsync, motion transfer, and enhancements with Nsketch AI.",
+  "author": {
+    "name": "Nsketch AI",
+    "url": "https://nsketchai.com"
+  },
+  "homepage": "https://nsketchai.com",
+  "repository": "https://github.com/Nsketch-AI/skills",
+  "license": "MIT",
+  "keywords": [
+    "nsketch",
+    "image-generation",
+    "video-generation",
+    "voice",
+    "motion-transfer",
+    "ai-media"
+  ]
+}

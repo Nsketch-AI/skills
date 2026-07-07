@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Nsketch skills installer: symlinks each skill into the host agent's skills
+# directory. Idempotent. Usage: ./setup [--host claude|cursor|codex] [--skip-auth]
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILLS=(nsketch-create nsketch-voice nsketch-motion nsketch-enhance)
+HOST=""
+SKIP_AUTH=0
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --host) HOST="$2"; shift 2 ;;
+    --skip-auth) SKIP_AUTH=1; shift ;;
+    *) echo "Unknown option: $1" >&2; exit 1 ;;
+  esac
+done
+
+if [[ -z "$HOST" ]]; then
+  if [[ -d "$HOME/.claude" ]]; then HOST="claude"
+  elif [[ -d "$HOME/.cursor" ]]; then HOST="cursor"
+  elif [[ -d "$HOME/.codex" ]]; then HOST="codex"
+  else
+    echo "Could not detect a host agent (~/.claude, ~/.cursor, or ~/.codex). Use --host." >&2
+    exit 1
+  fi
+fi
+
+case "$HOST" in
+  claude) TARGET="$HOME/.claude/skills" ;;
+  cursor) TARGET="$HOME/.cursor/skills" ;;
+  codex)  TARGET="$HOME/.codex/skills" ;;
+  *) echo "Unknown host: $HOST" >&2; exit 1 ;;
+esac
+
+# 1. CLI present?
+if ! command -v nsketch >/dev/null 2>&1; then
+  echo "Installing @nsketch/cli..."
+  npm install -g @nsketch/cli
+fi
+
+# 2. Authenticated?
+if [[ "$SKIP_AUTH" -eq 0 ]]; then
+  if ! nsketch auth status --json >/dev/null 2>&1; then
+    echo ""
+    echo "You are not signed in. Run:  nsketch auth login"
+    echo "Then re-run ./setup (or use --skip-auth to install anyway)."
+    exit 1
+  fi
+fi
+
+# 3. Symlink skills.
+mkdir -p "$TARGET"
+for skill in "${SKILLS[@]}"; do
+  src="$REPO_DIR/$skill"
+  dst="$TARGET/$skill"
+  if [[ -L "$dst" ]]; then rm "$dst"; fi
+  if [[ -e "$dst" ]]; then
+    echo "Skipping $skill: $dst exists and is not a symlink." >&2
+    continue
+  fi
+  ln -s "$src" "$dst"
+  echo "Linked $skill -> $dst"
+done
+
+# 4. Verify.
+for skill in "${SKILLS[@]}"; do
+  if [[ ! -f "$TARGET/$skill/SKILL.md" ]]; then
+    echo "Verification failed: $TARGET/$skill/SKILL.md missing." >&2
+    exit 1
+  fi
+done
+
+echo ""
+echo "Nsketch skills installed for $HOST. Try: \"generate an image of a corgi surfing\""

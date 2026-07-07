@@ -1,0 +1,15 @@
+{
+  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
+  "name": "nsketch",
+  "displayName": "Nsketch AI",
+  "description": "Generate images, videos, voice, and motion with Nsketch AI from Cursor.",
+  "version": "0.1.0",
+  "author": { "name": "Nsketch AI" },
+  "publisher": "nsketch",
+  "homepage": "https://nsketchai.com",
+  "repository": "https://github.com/Nsketch-AI/skills",
+  "license": "MIT",
+  "keywords": ["nsketch", "image-generation", "video-generation", "ai-media"],
+  "category": "ai-content",
+  "tags": ["media", "creative", "ai-generation", "video", "image"]
+}
