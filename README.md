@@ -42,4 +42,4 @@ Just ask your agent:
 > "Turn ./hero.png into a 5-second cinematic video"
 > "Clone my voice from sample.mp3 and narrate this script"
 
-Prefer the MCP server instead? Add `https://nsketch.ai/mcp` as a connector — see [nsketch.ai/mcp](https://nsketch.ai/mcp).
+Prefer the MCP server instead? Add `https://mcp.nsketch.ai/mcp` as a connector — see [nsketch.ai/mcp](https://mcp.nsketch.ai/mcp).
