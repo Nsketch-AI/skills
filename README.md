@@ -1,6 +1,6 @@
 # Nsketch AI Skills
 
-Agent skills for generating images, videos, voice, lipsync, motion transfer, and enhancements with [Nsketch AI](https://nsketchai.com) — for Claude Code, Cursor, and Codex.
+Agent skills for generating images, videos, voice, lipsync, motion transfer, and enhancements with [Nsketch AI](https://nsketch.ai) — for Claude Code, Cursor, and Codex.
 
 ## Install
 
@@ -42,4 +42,4 @@ Just ask your agent:
 > "Turn ./hero.png into a 5-second cinematic video"
 > "Clone my voice from sample.mp3 and narrate this script"
 
-Prefer the MCP server instead? Add `https://nsketchai.com/mcp` as a connector — see [nsketchai.com/mcp](https://nsketchai.com/mcp).
+Prefer the MCP server instead? Add `https://nsketch.ai/mcp` as a connector — see [nsketch.ai/mcp](https://nsketch.ai/mcp).
