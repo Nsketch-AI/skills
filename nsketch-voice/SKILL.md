@@ -41,11 +41,11 @@ nsketch generate clone-voice --audio ./sample.mp3 --name "My Voice" [--language 
 # Speak with a cloned voice
 nsketch generate voice --script "..." --voice-id <cloned-voice-id> --json
 
-# Lipsync a video to audio
-nsketch generate lipsync --video ./clip.mp4 --audio ./narration.mp3 [--mode pro] --json
+# Lipsync a video to audio (--audio-duration in seconds is required; it sets the credit cost)
+nsketch generate lipsync --video ./clip.mp4 --audio ./narration.mp3 --audio-duration 12 [--mode pro] --json
 
 # Talking photo (animate a still portrait)
-nsketch generate lipsync --image ./portrait.jpg --audio ./narration.mp3 --json
+nsketch generate lipsync --image ./portrait.jpg --audio ./narration.mp3 --audio-duration 12 --json
 ```
 
 Voice models: `nsketch models list --type voice --json`.
