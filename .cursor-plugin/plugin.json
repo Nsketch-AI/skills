@@ -3,7 +3,7 @@
   "name": "nsketch",
   "displayName": "Nsketch AI",
   "description": "Generate images, videos, voice, and motion with Nsketch AI from Cursor.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "Nsketch AI" },
   "publisher": "nsketch",
   "homepage": "https://nsketch.ai",

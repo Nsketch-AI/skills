@@ -1,6 +1,6 @@
 ---
 name: nsketch-create
-version: 0.1.0
+version: 0.1.1
 description: >
   Generate images and videos with Nsketch AI. Use when: the user wants to create,
   generate, or edit an image; create a video from a prompt; animate an image
@@ -41,6 +41,7 @@ If not authenticated, ask the user to run `nsketch auth login` (opens a browser)
 - Character consistency / reference-based edits: `img-nano-banana-pro` (gen) / `img-nano-banana-pro-edit` (edit, needs `--image`)
 - Fast + cheap drafts: `img-nano-banana` or `img-nano-banana-2-lite`
 - Text rendering, UI mocks, design: `img-gpt-image-2` (edit variant for modifications)
+- High-quality creative generation and multi-reference edits: `img-seedream-v5-pro` / `img-seedream-v5-pro-edit` (`--resolution 1K` or `2K`; edit needs `--image`)
 - Editing an existing image: pick the `-edit` variant of the family and pass `--image <pathOrUrl>`
 
 **Videos** (see [references/video-models.md](references/video-models.md) for the full map):
@@ -53,11 +54,16 @@ If not authenticated, ask the user to run `nsketch auth login` (opens a browser)
 ```bash
 # Text-to-image
 nsketch generate image --prompt "<detailed prompt>" [--model <id>] \
-  [--aspect-ratio 16:9] [--num 2] --wait --json
+  [--aspect-ratio 16:9] [--resolution 1K] [--num 2] --wait --json
 
 # Image editing (edit models require --image)
 nsketch generate image --prompt "make the sky stormy" \
   --model img-nano-banana-pro-edit --image ./photo.png --wait --json
+
+# Seedream 5 Pro edit preserving the reference image's natural aspect ratio
+nsketch generate image --prompt "make this cinematic" \
+  --model img-seedream-v5-pro-edit --image ./photo.png \
+  --resolution 2K --aspect-ratio auto_2K --wait --json
 
 # Text-to-video
 nsketch generate video --prompt "<shot description>" [--model <id>] \
