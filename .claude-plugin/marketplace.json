@@ -8,7 +8,7 @@
     {
       "name": "nsketch",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Generate images, videos, voice, lipsync, motion transfer, and enhancements with Nsketch AI.",
       "skills": [
         { "name": "create", "path": "nsketch-create", "invoke": "/nsketch:create" },
