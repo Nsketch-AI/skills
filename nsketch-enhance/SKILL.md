@@ -31,6 +31,7 @@ If not authenticated, ask the user to run `nsketch auth login`, then continue.
   - `4k` — fast 4K enhancer for quick polish
 - `magic` can visibly change content — mention that when suggesting it.
 - Present the result URL plainly at the end.
+- Reply in the user's language; CLI flags and model ids stay English.
 
 ## Commands
 

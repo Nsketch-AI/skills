@@ -29,6 +29,7 @@ If not authenticated, ask the user to run `nsketch auth login`, then continue.
 - Motion transfer takes **several minutes** — use `--wait --wait-timeout 30m`, and don't narrate the wait.
 - Cost scales with reference-video duration and `--mode pro`. Confirm before submitting videos longer than ~15s or pro mode.
 - Best inputs: character image with a clear, full-body (or matching-framing) subject; reference video with one person and visible motion.
+- Reply in the user's language; CLI flags and model ids stay English.
 
 ## Commands
 

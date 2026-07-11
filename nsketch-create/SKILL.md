@@ -1,6 +1,6 @@
 ---
 name: nsketch-create
-version: 0.1.1
+version: 0.2.0
 description: >
   Generate images and videos with Nsketch AI. Use when: the user wants to create,
   generate, or edit an image; create a video from a prompt; animate an image
@@ -31,6 +31,7 @@ If not authenticated, ask the user to run `nsketch auth login` (opens a browser)
 - Videos cost far more credits than images. For batches (>3 videos) or long durations, confirm with the user first.
 - On insufficient-credits errors, stop and tell the user; don't downgrade models silently.
 - Show the result URL(s) plainly at the end so the user can click them.
+- Reply in the user's language; CLI flags and model ids stay English.
 
 ## Choosing a model
 
@@ -45,9 +46,14 @@ If not authenticated, ask the user to run `nsketch auth login` (opens a browser)
 - Editing an existing image: pick the `-edit` variant of the family and pass `--image <pathOrUrl>`
 
 **Videos** (see [references/video-models.md](references/video-models.md) for the full map):
+- Cinematic / motion-heavy / multi-shot: `seedance-2-fast-preview` (4–15s per clip, audio) or `seedance-2-preview` for the hardest briefs
 - General text-to-video: `vid-veo-3.1` (quality) or `vid-veo-3.1-fast` (speed)
-- Image-to-video: `vid-kling-2.6-pro` or `kie-sora-2` with `--image`
+- Image-to-video: `vid-kling-2.6-pro` or `sora-2` with `--image`
 - Cheap drafts: `vid-veo-3.1-lite`
+
+Video models expose a `constraints` object in `models list` (allowed durations, aspect ratios, resolutions) — respect it. For clips longer than a model's cap, chain image-anchored clips (see the reference).
+
+If the user names a model that fuzzy search doesn't surface, trust them: run the full `nsketch models list --json` and look for it before saying it doesn't exist.
 
 ## Commands
 
@@ -77,8 +83,10 @@ nsketch generate video --prompt "<how it should move>" --image ./still.png \
 Video generations can take minutes — use `--wait-timeout 20m` for long jobs. If `--wait` times out, resume with:
 
 ```bash
-nsketch status <request-id> --type video --model <model-id> --endpoint <endpoint> --wait
+nsketch status <request-id> --type video --wait
 ```
+
+Add `--model <model-id> --endpoint <endpoint>` when you still have them from the generate output — it skips a server-side lookup — but the request id alone works.
 
 ## Prompting
 

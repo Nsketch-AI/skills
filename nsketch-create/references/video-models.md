@@ -29,4 +29,6 @@ Rules of thumb:
 - Default duration ~5s; longer costs proportionally more. Ask before generating >8s.
 - `--audio` roughly quadruples Veo cost — only enable when the user wants sound.
 - Start with `--resolution 720p`; 1080p for final deliverables only.
-- If `--wait` times out, resume: `nsketch status <request-id> --type video --model <id> --endpoint <endpoint> --wait`.
+- Clips longer than a model's cap (e.g. Seedance 2's 15s): generate one strong still first, then chain image-to-video clips anchored on it — and/or feed clip 1's final frame as clip 2's start frame — so characters stay consistent across cuts.
+- Only use ids from `models list`. Legacy provider-prefixed ids (`kie-…`, `pastapi-…`, `dreamina-…`) still resolve as aliases but are deprecated.
+- If `--wait` times out, resume: `nsketch status <request-id> --type video --wait` (add `--model <id> --endpoint <endpoint>` when you have them — it skips a lookup).

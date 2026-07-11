@@ -28,6 +28,7 @@ If not authenticated, ask the user to run `nsketch auth login`, then continue.
 - Voice cloning needs a clean sample (10s+ of one speaker, minimal background noise). If the sample looks poor, warn before submitting.
 - Lipsync cost scales with duration — confirm before syncing clips longer than ~60s.
 - Present result URLs plainly at the end.
+- Reply in the user's language; CLI flags and model ids stay English.
 
 ## Commands
 
