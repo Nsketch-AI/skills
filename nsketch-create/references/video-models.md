@@ -11,11 +11,17 @@ Live source of truth: `nsketch models list --type video --json`. Each video mode
 | Seedance quality, cheaper/faster | `seedance-2-fast-preview` | 720p only |
 | Seedance budget tier | `seedance-2-mini-preview` | 480p/720p |
 | Seedance with reference media | `seedance-2-omni` (+ `-fast`, `mini-`) | Reference images/videos/audio via @tags |
+| Long clips up to 30s + reference media | `vid-seedance-2.5` | 4-30s, audio always on; text, first/last frames, **or** @tag references (modes are mutually exclusive) |
+| Multimodal references on a budget | `vid-minimax-h3` | 5-15s; @tag refs (9 images/3 videos/3 audios) or first/last frames, not both; reference mode renders 2K — 480p/768p are faster, cheaper text tiers |
 | Image-to-video, physical realism | `vid-kling-2.6-pro` | Pass `--image` |
 | Image-to-video, trendy/social | `sora-2` | Pass `--image` |
 | Multi-shot / longer scenes | `vid-kling-v3` | Also `vid-kling-v3-turbo`; 3-15s, 16:9/9:16/1:1 |
 | Budget image-to-video | `wan-2.6` / `wan-2.5` | |
+| Long text-to-video with audio (5-20s) | `vid-flux-3` | 720p/1080p, first/last frames supported, no reference media; `vid-flux-3-draft` is the cheap 720p draft tier |
+| High-res output with native audio | `vid-ltx-2.3-pro` | 1080p-4K, 6-10s; `vid-ltx-2.3-fast` is cheaper with durations up to 20s and FPS control |
+| Budget references / video edit (Alibaba) | `vid-happy-horse` | 3-15s, 720p/1080p; dispatches text, image, reference, or video-edit mode from attached inputs |
 | Start→end frame transition | `veo3.1-transition`, `kling-o1-transition` | Use `--start-frame` and `--end-frame` |
+| Directed edits with image/video references | `vid-gemini-omni-video-1.1` | Gemini Omni family; `vid-gemini-omni-video` is the previous version, same pricing/constraints |
 
 ## Seedance 2.0 constraints
 
