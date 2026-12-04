@@ -15,6 +15,12 @@ allowed-tools: Bash
 
 # Nsketch Create — Images & Video
 
+## With the Nsketch MCP tools
+
+If this session has the Nsketch MCP tools (the Nsketch plugin for Claude Code adds them, from a server named `nsketch`), use them and skip the CLI: `generate_image` for images and edits, `generate_video` for clips and image-to-video, `list_models` for the catalog. Each tool describes its own inputs. Jobs return a `request_id`; poll `get_generation_status` until the job is done, then show the result link. Pass public https media links as they are and upload local files with `upload_media` first. If a tool says the user is not signed in, ask them to run `/mcp`, pick the Nsketch server and sign in. The UX rules below still apply.
+
+Without the MCP tools, use the CLI:
+
 ## Step 0 — Bootstrap
 
 ```bash

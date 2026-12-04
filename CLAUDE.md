@@ -1,6 +1,6 @@
 # Nsketch Skills — Agent Rules
 
-All skills route through one binary: the `nsketch` CLI. **Do not call the Nsketch API directly with curl.** The CLI handles auth, uploads, polling, and output formatting.
+Skills use the Nsketch MCP tools when the session has them (the Claude Code plugin bundles the server at `https://nsketch.ai/api/mcp`), and otherwise the `nsketch` CLI. **Do not call the Nsketch API directly with curl.** The CLI handles auth, uploads, polling, and output formatting.
 
 ## Global rules
 

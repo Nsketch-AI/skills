@@ -4,26 +4,24 @@ Agent skills for generating images, videos, voice, lipsync, motion transfer, and
 
 ## Install
 
-**Prerequisite:** the Nsketch CLI, signed in.
+**Claude Code.** The plugin brings the four skills and the hosted Nsketch MCP server, so there is no CLI to install:
+
+```bash
+claude plugin marketplace add Nsketch-AI/skills
+claude plugin install nsketch@nsketch
+```
+
+(or `/plugin marketplace add Nsketch-AI/skills` and `/plugin install nsketch@nsketch` inside a session). Then run `/mcp`, pick the Nsketch server and sign in with your Nsketch account.
+
+**Cursor, Codex and other agents.** The skills drive the Nsketch CLI, so install it and sign in first:
 
 ```bash
 npm install -g @nsketch/cli
 nsketch auth login
-```
-
-Then install the skills (pick one):
-
-```bash
-# Cross-agent (Claude Code, Cursor, Codex)
 npx skills add Nsketch-AI/skills
-
-# Claude Code plugin marketplace
-/plugin marketplace add Nsketch-AI/skills
-/plugin install nsketch@nsketch
-
-# Universal fallback
-git clone https://github.com/Nsketch-AI/skills && cd skills && ./setup
 ```
+
+Universal fallback: `git clone https://github.com/Nsketch-AI/skills && cd skills && ./setup`
 
 ## Skills
 
@@ -42,4 +40,4 @@ Just ask your agent:
 > "Turn ./hero.png into a 5-second cinematic video"
 > "Clone my voice from sample.mp3 and narrate this script"
 
-Prefer the MCP server instead? Add `https://nsketch.ai/api/mcp` as a connector — see [nsketch.ai/mcp](https://nsketch.ai/api/mcp).
+Prefer the MCP server on its own? Add `https://nsketch.ai/api/mcp` as a connector. Setup for every agent: [nsketch.ai/mcp](https://nsketch.ai/mcp). Privacy: [nsketch.ai/privacy-policy](https://nsketch.ai/privacy-policy).
