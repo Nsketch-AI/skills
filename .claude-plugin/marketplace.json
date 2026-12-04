@@ -8,14 +8,8 @@
     {
       "name": "nsketch",
       "source": "./",
-      "version": "0.1.1",
-      "description": "Generate images, videos, voice, lipsync, motion transfer, and enhancements with Nsketch AI.",
-      "skills": [
-        { "name": "create", "path": "nsketch-create", "invoke": "/nsketch:create" },
-        { "name": "voice", "path": "nsketch-voice", "invoke": "/nsketch:voice" },
-        { "name": "motion", "path": "nsketch-motion", "invoke": "/nsketch:motion" },
-        { "name": "enhance", "path": "nsketch-enhance", "invoke": "/nsketch:enhance" }
-      ]
+      "description": "Generate images, videos, voice, lipsync, motion transfer and enhancements with Nsketch AI, through the hosted Nsketch MCP server or the Nsketch CLI."
     }
-  ]
+  ],
+  "description": "Nsketch AI for Claude Code: image, video and voice generation."
 }
