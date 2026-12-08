@@ -7,8 +7,8 @@
   "plugins": [
     {
       "name": "nsketch",
-      "source": "./",
-      "description": "Generate images, videos, voice, lipsync, motion transfer and enhancements with Nsketch AI, through the hosted Nsketch MCP server or the Nsketch CLI."
+      "source": "./claude-plugin",
+      "description": "Generate images, videos, voice, lipsync, motion transfer and enhancements with Nsketch AI, through the hosted Nsketch MCP server."
     }
   ],
   "description": "Nsketch AI for Claude Code: image, video and voice generation."
