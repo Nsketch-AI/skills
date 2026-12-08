@@ -11,7 +11,7 @@ claude plugin marketplace add Nsketch-AI/skills
 claude plugin install nsketch@nsketch
 ```
 
-(or `/plugin marketplace add Nsketch-AI/skills` and `/plugin install nsketch@nsketch` inside a session). Then run `/mcp`, pick the Nsketch server and sign in with your Nsketch account.
+(or `/plugin marketplace add Nsketch-AI/skills` and `/plugin install nsketch@nsketch` inside a session). Then run `/mcp`, pick the Nsketch server and sign in with your Nsketch account. The Claude plugin lives in [`claude-plugin/`](claude-plugin), with skills that use only the MCP tools; the skills at the root of this repo are for the other agents below.
 
 **Cursor, Codex and other agents.** The skills drive the Nsketch CLI, so install it and sign in first:
 

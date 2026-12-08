@@ -1,17 +1,15 @@
 {
   "name": "nsketch",
-  "version": "0.2.0",
-  "description": "Generate images, videos, voice, lipsync, motion transfer and enhancements with Nsketch AI, through the hosted Nsketch MCP server or the Nsketch CLI.",
+  "version": "0.3.0",
+  "description": "Generate images, videos, voice, lipsync, motion transfer and enhancements with Nsketch AI, through the hosted Nsketch MCP server.",
   "author": {
     "name": "Nsketch AI",
     "url": "https://nsketch.ai"
   },
   "homepage": "https://nsketch.ai/mcp",
-  "documentationUrl": "https://nsketch.ai/mcp",
-  "privacyPolicyUrl": "https://nsketch.ai/privacy-policy",
-  "termsOfServiceUrl": "https://nsketch.ai/terms",
   "repository": "https://github.com/Nsketch-AI/skills",
   "license": "MIT",
+  "privacyPolicyUrl": "https://nsketch.ai/privacy-policy",
   "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "nsketch",
@@ -20,12 +18,6 @@
     "voice",
     "motion-transfer",
     "ai-media"
-  ],
-  "skills": [
-    "./nsketch-create",
-    "./nsketch-voice",
-    "./nsketch-motion",
-    "./nsketch-enhance"
   ],
   "mcpServers": {
     "nsketch": {
